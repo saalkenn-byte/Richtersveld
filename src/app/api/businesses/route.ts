@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { businesses } from "@/db/schema";
-import { desc, ilike, and, eq, or } from "drizzle-orm";
 import { desc, ilike, and, eq, or, gt } from "drizzle-orm";
 
 function getMonthlyFeeFromPlan(plan?: string): number {
