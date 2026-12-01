@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Zap, Wifi, WifiOff, Globe, Download, ShieldCheck, Lock, ShieldAlert } from "lucide-react";
+import { Zap, Wifi, WifiOff, Globe, Download, Lock, Plus } from "lucide-react";
 import { t } from "@/lib/translations";
 import { AdminUser } from "@/types";
 
@@ -24,8 +24,6 @@ export default function Header({
   dataSaver,
   setDataSaver,
   onRegisterClick,
-  activeTown,
-  setActiveTown,
   adminUser,
   onAdminClick,
   pendingCount = 0,
@@ -69,123 +67,132 @@ export default function Header({
   };
 
   return (
-    <header className="bg-gradient-to-r from-orange-800 via-amber-800 to-stone-900 text-white shadow-md sticky top-0 z-30">
-      {/* Top Utility Bar */}
-      <div className="max-w-6xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between text-xs border-b border-orange-700/40 gap-2">
-        <div className="flex items-center gap-2">
-          {isOnline ? (
-            <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-900/80 text-emerald-300 font-medium border border-emerald-500/40">
-              <Wifi className="w-3 h-3 text-emerald-400" />
-              {strings.onlineBadge}
-            </span>
-          ) : (
-            <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-900/90 text-amber-200 font-medium border border-amber-400/50 animate-pulse">
-              <WifiOff className="w-3 h-3 text-amber-300" />
-              {strings.offlineBadge}
-            </span>
-          )}
-
-          <span className="hidden sm:inline-flex items-center gap-1 text-orange-200/90">
-            <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-            UNESCO Richtersveld Kultuurlandskap
-          </span>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* Admin Kantoor Quick Link */}
-          <button
-            onClick={onAdminClick}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold transition shadow-xs ${
-              adminUser
-                ? "bg-amber-400 text-stone-950 ring-2 ring-amber-300"
-                : "bg-stone-900/90 text-amber-200 hover:bg-stone-800 border border-amber-500/40"
-            }`}
-            title="Admin & Verifikasiekantoor"
-          >
-            <Lock className="w-3 h-3" />
-            <span>{adminUser ? (lang === "af" ? "Admin Kantoor ⚙️" : "Admin Office ⚙️") : (lang === "af" ? "Admin Inlog" : "Admin Login")}</span>
-            {pendingCount > 0 && (
-              <span className="ml-1 px-1.5 py-0.1 rounded-full bg-red-600 text-white text-[10px] font-black animate-pulse">
-                {pendingCount}
-              </span>
-            )}
-          </button>
-
-          {/* Data-Saver Switch Button */}
-          <button
-            onClick={() => setDataSaver(!dataSaver)}
-            title={strings.dataSaverDesc}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold transition-all text-xs ${
-              dataSaver
-                ? "bg-amber-400 text-stone-950 ring-2 ring-amber-300 shadow-sm"
-                : "bg-orange-950/70 text-orange-200 hover:bg-orange-900 border border-orange-600/50"
-            }`}
-          >
-            <Zap className={`w-3.5 h-3.5 ${dataSaver ? "text-stone-950 fill-stone-950" : "text-amber-400"}`} />
-            <span>{dataSaver ? strings.dataSaverActive : strings.dataSaverOff}</span>
-          </button>
-
-          {/* Language Toggle */}
-          <button
-            onClick={() => setLang(lang === "af" ? "en" : "af")}
-            className="flex items-center gap-1 px-2 py-1 rounded bg-stone-800/80 hover:bg-stone-700 text-stone-200 border border-stone-600/40 transition text-xs font-medium"
-            title="Wissel Taal / Toggle Language"
-          >
-            <Globe className="w-3 h-3 text-amber-400" />
-            <span>{lang === "af" ? "EN" : "AF"}</span>
-          </button>
-
-          {/* Install PWA Button if available */}
-          {installable && (
-            <button
-              onClick={handleInstall}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs shadow-sm transition"
-            >
-              <Download className="w-3 h-3" />
-              <span className="hidden xs:inline">{strings.actions.installApp}</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Main Brand Hero Row */}
-      <div className="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 p-0.5 shadow-md flex-shrink-0 flex items-center justify-center">
-            <div className="w-full h-full bg-stone-900 rounded-[10px] flex items-center justify-center text-amber-400 font-black text-xl tracking-tighter">
+    <header className="bg-gradient-to-r from-orange-800 via-amber-800 to-stone-900 text-white shadow-sm sticky top-0 z-30">
+      {/* Single Merged Compact Bar */}
+      <div className="max-w-6xl mx-auto px-2.5 sm:px-4 h-12 sm:h-14 flex items-center justify-between gap-1.5">
+        
+        {/* Left: Compact Brand + Online Dot */}
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-600 p-0.5 flex-shrink-0 flex items-center justify-center">
+            <div className="w-full h-full bg-stone-900 rounded-[6px] flex items-center justify-center text-amber-400 font-black text-xs sm:text-sm tracking-tighter">
               RV
             </div>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-amber-100">
+
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <h1 className="text-sm sm:text-lg font-black tracking-tight text-amber-100 truncate">
                 {strings.appName}
               </h1>
-              <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded bg-orange-700/80 text-orange-200 border border-orange-500/50">
-                PWA
+              {/* Compact Online/Offline Status */}
+              <span
+                title={isOnline ? strings.onlineBadge : strings.offlineBadge}
+                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-medium ${
+                  isOnline
+                    ? "bg-emerald-900/80 text-emerald-300 border border-emerald-500/40"
+                    : "bg-amber-900/90 text-amber-200 border border-amber-400/50 animate-pulse"
+                }`}
+              >
+                {isOnline ? (
+                  <Wifi className="w-2.5 h-2.5 text-emerald-400" />
+                ) : (
+                  <WifiOff className="w-2.5 h-2.5 text-amber-300" />
+                )}
+                <span className="hidden md:inline">
+                  {isOnline ? strings.onlineBadge : strings.offlineBadge}
+                </span>
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-orange-200/90 line-clamp-1 max-w-xl">
+            {/* Tagline only visible on larger screens */}
+            <p className="hidden lg:block text-[11px] text-orange-200/80 truncate max-w-md">
               {strings.appTagline}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-start sm:self-auto">
+        {/* Right: All Controls Merged into Compact Icon/Pill Buttons */}
+        <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
+          {/* Register Business Button */}
           <button
             onClick={onRegisterClick}
-            className="px-3.5 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-bold text-xs sm:text-sm shadow-md transition transform active:scale-95 flex items-center gap-1.5"
+            title={strings.actions.registerBusiness}
+            className="px-2 py-1 sm:px-3 sm:py-1.5 rounded-md bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-bold text-[11px] sm:text-xs shadow-xs transition active:scale-95 flex items-center gap-1"
           >
-            <span>{strings.actions.registerBusiness}</span>
+            <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+            <span className="hidden sm:inline">{strings.actions.registerBusiness}</span>
+            <span className="sm:hidden">{lang === "af" ? "Lys" : "Add"}</span>
           </button>
+
+          {/* Data-Saver Toggle */}
+          <button
+            onClick={() => setDataSaver(!dataSaver)}
+            title={strings.dataSaverDesc}
+            className={`flex items-center gap-1 px-1.5 py-1 sm:px-2 sm:py-1 rounded-md font-semibold transition text-[11px] ${
+              dataSaver
+                ? "bg-amber-400 text-stone-950"
+                : "bg-orange-950/70 text-orange-200 hover:bg-orange-900 border border-orange-600/40"
+            }`}
+          >
+            <Zap
+              className={`w-3 h-3 ${
+                dataSaver ? "text-stone-950 fill-stone-950" : "text-amber-400"
+              }`}
+            />
+            <span className="hidden md:inline">
+              {dataSaver ? strings.dataSaverActive : strings.dataSaverOff}
+            </span>
+          </button>
+
+          {/* Language Toggle */}
+          <button
+            onClick={() => setLang(lang === "af" ? "en" : "af")}
+            className="flex items-center gap-0.5 px-1.5 py-1 rounded-md bg-stone-800/80 hover:bg-stone-700 text-stone-200 border border-stone-600/40 transition text-[11px] font-semibold"
+            title="Wissel Taal / Toggle Language"
+          >
+            <Globe className="w-3 h-3 text-amber-400 hidden sm:inline" />
+            <span>{lang === "af" ? "EN" : "AF"}</span>
+          </button>
+
+          {/* Admin Quick Button */}
+          <button
+            onClick={onAdminClick}
+            className={`relative flex items-center gap-1 px-1.5 py-1 sm:px-2 sm:py-1 rounded-md text-[11px] font-bold transition ${
+              adminUser
+                ? "bg-amber-400 text-stone-950"
+                : "bg-stone-900/90 text-amber-200 hover:bg-stone-800 border border-amber-500/40"
+            }`}
+            title={adminUser ? "Admin Kantoor" : "Admin Inlog"}
+          >
+            <Lock className="w-3 h-3" />
+            <span className="hidden md:inline">
+              {adminUser ? (lang === "af" ? "Admin" : "Admin") : (lang === "af" ? "Inlog" : "Login")}
+            </span>
+            {pendingCount > 0 && (
+              <span className="px-1 rounded-full bg-red-600 text-white text-[9px] font-black leading-tight">
+                {pendingCount}
+              </span>
+            )}
+          </button>
+
+          {/* Install PWA Button (only when installable) */}
+          {installable && (
+            <button
+              onClick={handleInstall}
+              title={strings.actions.installApp}
+              className="flex items-center gap-1 px-1.5 py-1 sm:px-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-[11px] transition"
+            >
+              <Download className="w-3 h-3" />
+              <span className="hidden md:inline">{strings.actions.installApp}</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Offline Alert Strip */}
+      {/* Slim Offline Alert Strip (Only shown when offline) */}
       {!isOnline && (
-        <div className="bg-amber-600 text-stone-950 text-xs px-4 py-1.5 font-semibold text-center border-t border-amber-400 flex items-center justify-center gap-2">
-          <WifiOff className="w-4 h-4 flex-shrink-0" />
-          <span>{strings.offlineBanner}</span>
+        <div className="bg-amber-600 text-stone-950 text-[11px] px-3 py-1 font-semibold text-center border-t border-amber-400 flex items-center justify-center gap-1.5">
+          <WifiOff className="w-3.5 h-3.5 flex-shrink-0" />
+          <span className="truncate">{strings.offlineBanner}</span>
         </div>
       )}
     </header>
