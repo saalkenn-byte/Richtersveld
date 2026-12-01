@@ -170,6 +170,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-amber-50/40">
       {/* Header with Data Saver, Admin & PWA Controls */}
+      {/* Compact Sticky Header */}
       <Header
         lang={lang}
         setLang={handleSetLang}
@@ -189,35 +190,17 @@ export default function HomePage() {
         pendingCount={pendingCount}
       />
 
-      {/* Town Bar */}
-      {activeTab !== "admin" && (
-        <TownFilter activeTown={activeTown} setActiveTown={setActiveTown} lang={lang} />
+      {/* Slim Town Bar (Only shown on Businesses tab) */}
+      {activeTab === "businesses" && (
+        <div className="border-b border-amber-200/70 bg-white/80 text-xs">
+          <TownFilter activeTown={activeTown} setActiveTown={setActiveTown} lang={lang} />
+        </div>
       )}
 
-      {/* Main Body */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-4 sm:py-6 space-y-4">
-        {/* Quick Hero Notification for Data-Saver */}
-        {dataSaver && activeTab !== "admin" && (
-          <div className="bg-amber-100/90 border border-amber-300 text-amber-950 px-3.5 py-2 rounded-xl text-xs flex items-center justify-between gap-2 shadow-2xs">
-            <div className="flex items-center gap-2">
-              <Zap className="w-4 h-4 text-orange-700 flex-shrink-0" />
-              <span>
-                <strong>{strings.dataSaverActive}:</strong>{" "}
-                {lang === "af"
-                  ? "Prente is afgeskakel om lugtyd te spaar en bladsye onmiddellik te laai."
-                  : "Images are hidden to save mobile data and load instantly on slow 2G/3G connections."}
-              </span>
-            </div>
-            <button
-              onClick={() => handleSetDataSaver(false)}
-              className="text-orange-800 underline font-bold whitespace-nowrap hover:text-orange-950"
-            >
-              {lang === "af" ? "Wys Prente" : "Show Images"}
-            </button>
-          </div>
-        )}
-
+      {/* Main Body (Tighter top padding on mobile: py-2 instead of py-4) */}
+      <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-4 py-2 sm:py-4 space-y-2.5 sm:space-y-4">
         {/* Tab Navigation (Clean Mobile Pill Bar) */}
+
         <div className="bg-white p-1.5 rounded-2xl border border-amber-200/90 shadow-xs flex items-center gap-1 overflow-x-auto no-scrollbar scrollbar-none">
           <button
             onClick={() => setActiveTab("businesses")}
